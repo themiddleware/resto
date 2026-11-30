@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { QrCode, UtensilsCrossed, ShieldCheck, BarChart3, Sparkles } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Brand } from "@/components/ui/brand";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -10,15 +11,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         <div className="glow-orb absolute -left-32 top-1/4 h-[500px] w-[500px]" />
         <div className="glow-orb absolute -right-40 bottom-0 h-[400px] w-[400px]" />
 
-        <Link href="/" className="relative z-10 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-onaccent">
-            <UtensilsCrossed size={22} />
-          </div>
-          <div>
-            <span className="block text-lg font-bold tracking-tight">Restaurateur</span>
-            <span className="block text-[11px] uppercase tracking-[0.2em] text-accent">Suite complète</span>
-          </div>
-        </Link>
+        <Brand className="relative z-10" />
 
         <div className="relative z-10 max-w-lg">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1.5 text-xs text-accent">
@@ -52,7 +45,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </div>
 
         <p className="relative z-10 text-xs text-ink-subtle">
-          © {new Date().getFullYear()} Restaurateur. Conçu pour les professionnels de la restauration.
+          © {new Date().getFullYear()} Yukihira. Conçu pour les professionnels de la restauration.
         </p>
       </div>
 

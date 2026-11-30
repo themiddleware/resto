@@ -1,4 +1,4 @@
-# 🍽️ Restaurateur — SaaS de gestion complète pour restaurants
+# 🍽️ Yukihira — SaaS de gestion complète pour restaurants
 
 Application full-stack Next.js 15 (App Router + Server Actions) qui réunit **tout** ce qu'un restaurant besoin pour gérer son activité et disposer de son propre site web premium.
 
@@ -96,11 +96,11 @@ Un flyer A4 prêt à imprimer est disponible dans `flyer/` au format PDF et PNG 
 node flyer/generate.js
 ```
 
-Il reprend l'identité visuelle de l'application, les vraies icônes Lucide et un QR code pointant vers `restaurateur.app`.
+Il reprend l'identité visuelle de l'application, les vraies icônes Lucide et un QR code pointant vers `yukihira.app`.
 
 ## ☁️ Cloudinary (upload des images)
 
-Les photos des plats, l'image de fond du site et la galerie s'uploadent depuis le navigateur vers **Cloudinary** via une Server Action signée (les secrets ne quittent jamais le serveur). Les fichiers sont rangés dans `restaurateur/<restaurantId>/` et servis en `f_auto,q_auto` (format et qualité adaptés à chaque appareil).
+Les photos des plats, l'image de fond du site et la galerie s'uploadent depuis le navigateur vers **Cloudinary** via une Server Action signée (les secrets ne quittent jamais le serveur). Les fichiers sont rangés dans `yukihira/<restaurantId>/` et servis en `f_auto,q_auto` (format et qualité adaptés à chaque appareil).
 
 Configuration dans `.env` (valeurs disponibles dans le dashboard Cloudinary → **API Keys**) :
 
@@ -117,7 +117,9 @@ Dans les formulaires, le zone d'upload remplace le champ URL. Un lien **« Colle
 
 ## 🗄️ Passage à Supabase (production)
 
-Le projet est conçu pour fonctionner avec Prisma sur **SQLite en local** et **Supabase/PostgreSQL en production**, sans changer une ligne de code applicatif.
+Le projet fonctionne avec Prisma sur **SQLite en local** et **Supabase/PostgreSQL en production**, sans changer une ligne de code applicatif.
+
+> **Configuration actuelle** : `prisma/schema.prisma` est le schéma **Supabase/PostgreSQL** (identique à `schema.supabase.prisma`) et `.env` contient `DATABASE_URL` + `DIRECT_URL`. Pour repasser en local SQLite, copiez un schéma SQLite dans `prisma/schema.prisma` et utilisez `DATABASE_URL="file:./dev.db"`.
 
 1. Créez un projet sur [supabase.com](https://supabase.com) et récupérez :
    - l'URL de connexion **poolée** (port `6543`) → `DATABASE_URL`

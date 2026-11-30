@@ -39,7 +39,7 @@ export async function uploadImage(formData: FormData): Promise<UploadResult> {
     const dataUri = `data:${file.type};base64,${Buffer.from(bytes).toString("base64")}`;
 
     const result = await cloudinary.uploader.upload(dataUri, {
-      folder: `restaurateur/${user.restaurantId}`,
+      folder: `yukihira/${user.restaurantId}`,
       resource_type: "image",
       overwrite: false,
       transformation: [{ width: 1600, height: 1600, crop: "limit" }],
@@ -57,7 +57,7 @@ export async function deleteImage(publicId: string): Promise<{ ok: boolean }> {
   if (!isCloudinaryConfigured) return { ok: false };
 
   // Sécurité : on ne supprime que les images du dossier de ce restaurant.
-  const prefix = `restaurateur/${user.restaurantId}/`;
+  const prefix = `yukihira/${user.restaurantId}/`;
   if (!publicId.startsWith(prefix)) return { ok: false };
 
   try {

@@ -22,9 +22,10 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Brand } from "@/components/ui/brand";
 
 export const metadata = {
-  title: "Restaurateur — La suite complète pour votre restaurant",
+  title: "Yukihira — La suite complète pour votre restaurant",
   description:
     "Commandes, tables & QR codes, carte digitale, personnel, stocks et site web premium : gérez tout votre restaurant depuis une seule application.",
 };
@@ -90,7 +91,7 @@ const STEPS = [
 ];
 
 export default async function LandingPage() {
-  const demoQr = await QRCode.toDataURL("https://restaurateur.app/menu/CEDRE01", {
+  const demoQr = await QRCode.toDataURL("https://yukihira.app/menu/CEDRE01", {
     margin: 1,
     width: 180,
     color: { dark: "#14110E", light: "#FFFFFF" },
@@ -101,15 +102,7 @@ export default async function LandingPage() {
       {/* ================= NAVBAR ================= */}
       <header className="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 lg:px-8">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-onaccent shadow-sm">
-              <UtensilsCrossed size={21} />
-            </div>
-            <div>
-              <span className="block font-display text-lg font-bold leading-tight tracking-tight">Restaurateur</span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">Suite complète</span>
-            </div>
-          </Link>
+          <Brand />
 
           <nav className="hidden items-center gap-8 text-sm font-medium text-ink-muted lg:flex">
             <a href="#fonctionnalites" className="transition hover:text-ink">Fonctionnalités</a>
@@ -197,7 +190,7 @@ export default async function LandingPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
                 <div className="mx-auto rounded-md border border-line bg-canvas px-4 py-1 font-mono text-[10px] text-ink-subtle">
-                  restaurateur.app/dashboard
+                  yukihira.app/dashboard
                 </div>
               </div>
 
@@ -467,7 +460,7 @@ export default async function LandingPage() {
                 <span className="h-2.5 w-2.5 rounded-full bg-accent/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
                 <div className="mx-auto rounded-md border border-line bg-canvas px-4 py-1 font-mono text-[10px] text-ink-subtle">
-                  restaurateur.app/m/le-cedre
+                  yukihira.app/m/le-cedre
                 </div>
               </div>
               <div className="p-5 sm:p-7">
@@ -623,12 +616,7 @@ export default async function LandingPage() {
         <div className="mx-auto max-w-7xl px-5 py-12 lg:px-8">
           <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
             <div>
-              <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-onaccent">
-                  <UtensilsCrossed size={18} />
-                </div>
-                <span className="font-display text-lg font-bold">Restaurateur</span>
-              </div>
+              <Brand size={36} />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
                 La suite tout-en-un qui simplifie le quotidien des restaurateurs et sublime
                 l'expérience de leurs clients.
@@ -653,7 +641,7 @@ export default async function LandingPage() {
             </div>
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-xs text-ink-subtle">
-            <span>© {new Date().getFullYear()} Restaurateur. Conçu pour les professionnels de la restauration.</span>
+            <span>© {new Date().getFullYear()} Yukihira. Conçu pour les professionnels de la restauration.</span>
             <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-success" /> Tous les systèmes opérationnels</span>
           </div>
         </div>

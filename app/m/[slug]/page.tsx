@@ -73,7 +73,7 @@ export default async function PublicSitePage({
         </div>
         <h1 className="text-3xl font-bold">{restaurant.name}</h1>
         <p className="mt-3 max-w-md text-ink-muted">Notre site est en cours de préparation. Revenez très bientôt !</p>
-        <Link href="/" className="mt-8 text-sm font-medium text-accent">Propulsé par Restaurateur →</Link>
+        <Link href="/" className="mt-8 text-sm font-medium text-accent">Propulsé par Yukihira →</Link>
       </div>
     );
   }

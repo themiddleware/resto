@@ -1,14 +1,18 @@
 // ============================================================
-//  SCHÉMA LOCAL — SQLite (développement / démo, zéro config)
-//  Pour Supabase : voir prisma/schema.supabase.prisma
+//  SCHÉMA PRODUCTION — Supabase (PostgreSQL)
+//  Déploiement :
+//   1. cp prisma/schema.supabase.prisma prisma/schema.prisma
+//   2. définir DATABASE_URL + DIRECT_URL dans .env (pooling Supabase)
+//   3. npm run db:supabase && npm run db:supabase:generate
 // ============================================================
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Restaurant {
@@ -20,7 +24,7 @@ model Restaurant {
   address      String?
   description  String?
   logoUrl      String?
-  siteSettings String?  // JSON sérialisé (voir lib/site-settings.ts)
+  siteSettings String?
   published    Boolean  @default(false)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
@@ -36,17 +40,17 @@ model Restaurant {
 }
 
 model User {
-  id           String   @id @default(cuid())
+  id           String     @id @default(cuid())
   restaurantId String
   restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   name         String
-  email        String   @unique
+  email        String     @unique
   passwordHash String
-  role         String   @default("WAITER") // OWNER | MANAGER | CHEF | WAITER | CASHIER
-  avatarColor  String   @default("#F59E0B")
-  active       Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  role         String     @default("WAITER")
+  avatarColor  String     @default("#F59E0B")
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   sessions     Session[]
   orders       Order[]
@@ -64,86 +68,86 @@ model Session {
 }
 
 model DiningTable {
-  id           String   @id @default(cuid())
+  id           String     @id @default(cuid())
   restaurantId String
   restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   number       String
-  seats        Int      @default(2)
-  code         String   @unique // identifiant public pour le QR code
-  status       String   @default("FREE") // FREE | OCCUPIED | RESERVED
-  location     String?  // "Salle principale", "Terrasse", "VIP"...
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  seats        Int        @default(2)
+  code         String     @unique
+  status       String     @default("FREE")
+  location     String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   orders Order[]
 }
 
 model Category {
-  id           String   @id @default(cuid())
+  id           String     @id @default(cuid())
   restaurantId String
   restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   name         String
   description  String?
-  sortOrder    Int      @default(0)
-  createdAt    DateTime @default(now())
+  sortOrder    Int        @default(0)
+  createdAt    DateTime   @default(now())
 
   menuItems MenuItem[]
 }
 
 model MenuItem {
-  id           String   @id @default(cuid())
-  restaurantId String
-  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
-  categoryId   String?
-  category     Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
-  name         String
-  description  String?
-  price        Float
-  imageUrl     String?
-  available    Boolean  @default(true)
-  featured     Boolean  @default(false)
-  tags         String?  // JSON array sérialisé
-  sortOrder    Int      @default(0)
-  stockItemId  String?
-  stockItem    StockItem? @relation(fields: [stockItemId], references: [id], onDelete: SetNull)
-  stockQuantity Float   @default(1) // quantité consommée par vente
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  id            String     @id @default(cuid())
+  restaurantId  String
+  restaurant    Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  categoryId    String?
+  category      Category?  @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  name          String
+  description   String?
+  price         Float
+  imageUrl      String?
+  available     Boolean    @default(true)
+  featured      Boolean    @default(false)
+  tags          String?
+  sortOrder     Int        @default(0)
+  stockItemId   String?
+  stockItem     StockItem? @relation(fields: [stockItemId], references: [id], onDelete: SetNull)
+  stockQuantity Float      @default(1)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
 
   orderItems OrderItem[]
   saleItems  SaleItem[]
 }
 
 model StockItem {
-  id           String   @id @default(cuid())
+  id           String     @id @default(cuid())
   restaurantId String
   restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   name         String
-  quantity     Float    @default(0)
-  unit         String   @default("pcs")
-  minQuantity  Float    @default(0)
-  cost         Float    @default(0)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  quantity     Float      @default(0)
+  unit         String     @default("pcs")
+  minQuantity  Float      @default(0)
+  cost         Float      @default(0)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
 
   menuItems MenuItem[]
 }
 
 model Order {
-  id           String   @id @default(cuid())
+  id           String       @id @default(cuid())
   restaurantId String
-  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  restaurant   Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
   tableId      String?
   table        DiningTable? @relation(fields: [tableId], references: [id], onDelete: SetNull)
   serverId     String?
-  server       User?    @relation(fields: [serverId], references: [id], onDelete: SetNull)
-  type         String   @default("DINE_IN") // DINE_IN | TAKEAWAY | DELIVERY
-  status       String   @default("PENDING") // PENDING | PREPARING | READY | SERVED | PAID | CANCELLED
+  server       User?        @relation(fields: [serverId], references: [id], onDelete: SetNull)
+  type         String       @default("DINE_IN")
+  status       String       @default("PENDING")
   customerName String?
   notes        String?
-  total        Float    @default(0)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  total        Float        @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
 
   items OrderItem[]
   sales Sale[]
@@ -155,7 +159,7 @@ model OrderItem {
   order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
   menuItemId String?
   menuItem   MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
-  name       String   // instantané du nom au moment de la commande
+  name       String
   quantity   Int
   unitPrice  Float
   notes      String?

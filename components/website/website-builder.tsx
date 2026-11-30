@@ -303,7 +303,7 @@ export function WebsiteBuilder({
                 <div className="h-2.5 w-2.5 rounded-full bg-accent/70" />
                 <div className="h-2.5 w-2.5 rounded-full bg-success/70" />
               </div>
-              <span className="font-mono text-[10px] text-ink-subtle">restaurateur.app/m/{restaurant.slug}</span>
+              <span className="font-mono text-[10px] text-ink-subtle">yukihira.app/m/{restaurant.slug}</span>
             </div>
 
             <div className="max-h-[620px] overflow-y-auto">

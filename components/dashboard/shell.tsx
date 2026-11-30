@@ -17,7 +17,6 @@ import {
   X,
   ExternalLink,
   LogOut,
-  UtensilsCrossed,
   ChevronRight,
   Bell,
 } from "lucide-react";
@@ -26,6 +25,7 @@ import type { CurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/actions/auth";
 import { cn } from "@/lib/utils";
 import { Avatar } from "@/components/ui";
+import { Brand } from "@/components/ui/brand";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { CONNECTION_EVENT } from "@/components/pwa/offline-bootstrap";
 import { QUEUE_EVENT, readQueue } from "@/lib/offline-queue";
@@ -77,13 +77,7 @@ export function DashboardShell({
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex h-[72px] items-center gap-3 border-b border-line px-5">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent text-onaccent">
-          <UtensilsCrossed size={19} />
-        </div>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-bold tracking-tight">Restaurateur</p>
-          <p className="truncate text-[10px] uppercase tracking-[0.18em] text-accent">Suite professionnelle</p>
-        </div>
+        <Brand size={36} subtitle="Suite professionnelle" className="min-w-0" />
         <button onClick={() => setOpen(false)} className="ml-auto text-ink-muted lg:hidden">
           <X size={20} />
         </button>

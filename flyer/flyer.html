@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <style>
   @page { size: A4; margin: 0; }
-  @font-face { font-family: Brice; src: url('../video/fonts/BricolageGrotesque.ttf') format('truetype'); }
-  @font-face { font-family: Instr; src: url('../video/fonts/InstrumentSans.ttf') format('truetype'); }
+  @font-face { font-family: Brice; src: url('fonts/BricolageGrotesque.ttf') format('truetype'); }
+  @font-face { font-family: Instr; src: url('fonts/InstrumentSans.ttf') format('truetype'); }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
@@ -93,8 +93,8 @@
 
   <div class="brand">
     <div class="brand-mark" id="brand-mark"></div>
-    <div><div class="brand-name">Restaurateur.</div><div class="brand-sub">Suite complète</div></div>
-    <div class="brand-url">restaurateur.app</div>
+    <div><div class="brand-name">Yukihira.</div><div class="brand-sub">Suite complète</div></div>
+    <div class="brand-url">yukihira.app</div>
   </div>
 
   <div class="hero">
@@ -111,18 +111,18 @@
 
   <div class="benefits" id="benefits"></div>
 
-  <div class="section-label">Pourquoi Restaurateur ?</div>
+  <div class="section-label">Pourquoi Yukihira ?</div>
   <div class="why" id="why"></div>
 
   <div class="cta">
     <div class="tag">Prêt à démarrer ?</div>
     <h2>Créez votre espace dès aujourd'hui.</h2>
-    <div class="url">restaurateur.app</div>
+    <div class="url">yukihira.app</div>
     <div class="sub">Découvrez l'application et le site de démonstration : /m/le-cedre</div>
   </div>
 
   <div class="footer">
-    <span><b>Restaurateur</b> — la gestion de restaurant, simplifiée.</span>
+    <span><b>Yukihira</b> — la gestion de restaurant, simplifiée.</span>
     <span>Démo : owner@cedre.rest · mot de passe : password123<br />Menu QR : /menu/CEDRE01</span>
   </div>
 
@@ -156,7 +156,7 @@
 
   window.setFlyer = function (data) {
     Object.keys(data.icons).forEach(function (k) { ICONS[k] = data.icons[k]; });
-    document.getElementById('brand-mark').innerHTML = ico('UtensilsCrossed', 22);
+    document.getElementById('brand-mark').innerHTML = ico('ChefHat', 22);
     document.getElementById('qr').src = data.qr;
     document.getElementById('modules').innerHTML = MODULES.map(function (m) {
       return '<div class="module"><div class="mi">' + ico(m[0], 18) + '</div><div><b>' +

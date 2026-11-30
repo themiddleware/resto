@@ -17,14 +17,14 @@ const body = Instrument_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Restaurateur — La gestion de restaurant, simplifiée",
-    template: "%s · Restaurateur",
+    default: "Yukihira — La gestion de restaurant, simplifiée",
+    template: "%s · Yukihira",
   },
   description:
-    "SaaS complet pour restaurants : commandes, tables & QR codes, carte, personnel, stock et site web premium.",
+    "Yukihira : SaaS complet pour restaurants — commandes, tables & QR codes, carte, caisse, personnel, stock et site web premium.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
-  appleWebApp: { capable: true, title: "Restaurateur" },
+  appleWebApp: { capable: true, title: "Yukihira" },
 };
 
 const themeScript = `try{var t=localStorage.getItem('resto-theme')||'dark';document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}`;

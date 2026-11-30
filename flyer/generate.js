@@ -8,9 +8,9 @@ const CHROME = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.ex
 
 async function main() {
   const icons = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "..", "video", "series", "icons.json"), "utf8")
+    fs.readFileSync(path.join(ROOT, "icons.json"), "utf8")
   );
-  const qr = await QRCode.toDataURL("https://restaurateur.app", {
+  const qr = await QRCode.toDataURL("https://yukihira.app", {
     margin: 1,
     width: 320,
     color: { dark: "#14110E", light: "#FFFFFF" },
@@ -38,8 +38,8 @@ async function main() {
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate((data) => window.setFlyer(data), { icons, qr });
 
-  const png = path.join(ROOT, "restaurateur-flyer.png");
-  const pdf = path.join(ROOT, "restaurateur-flyer.pdf");
+  const png = path.join(ROOT, "yukihira-flyer.png");
+  const pdf = path.join(ROOT, "yukihira-flyer.pdf");
 
   await page.screenshot({ path: png, type: "png", fullPage: false });
   await page.pdf({

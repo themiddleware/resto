@@ -1,4 +1,4 @@
-/* Service worker — Restaurateur
+/* Service worker — Yukihira
    Met en cache le menu QR, le suivi de commande et le site public,
    et sert une page dédiée lorsque le réseau est indisponible. */
 
