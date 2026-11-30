@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flyer — Restaurateur, le SaaS de gestion pour restaurants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F2;
+    --surface:#FFFFFF;
+    --ink:#1F1B16;
+    --muted:#6B6358;
+    --line:#E7E0D5;
+    --accent:#B93C0B;
+    --accent-2:#F08A4B;
+    --soft:#F3E8DC;
+    --dark:#14110E;
+    --dark-surface:#1D1914;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    background:#e9e4dc;
+    font-family:"Instrument Sans",Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:24px 12px 60px;
+  }
+
+  .toolbar{
+    width:210mm;
+    max-width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .toolbar button{
+    background:var(--accent);
+    color:#fff;
+    border:0;
+    border-radius:8px;
+    padding:10px 16px;
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .toolbar button:hover{background:#9a3109}
+
+  /* ---------- Page A4 ---------- */
+  .page{
+    width:210mm;
+    height:297mm;
+    background:var(--bg);
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.18);
+    display:flex;
+    flex-direction:column;
+  }
+  .topbar{height:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));flex:none}
+
+  /* ---------- En-tête ---------- */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:11mm 13mm 7mm;
+    flex:none;
+  }
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .logo{
+    width:40px;height:40px;border-radius:11px;background:var(--accent);
+    display:grid;place-items:center;flex:none;
+  }
+  .brand .logo svg{width:26px;height:26px}
+  .brand .name{
+    font-family:"Bricolage Grotesque",Georgia,serif;
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:-.5px;
+    line-height:1;
+  }
+  .brand .name span{color:var(--accent)}
+  .brand .tag{font-size:10px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+  .badge{
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:999px;
+    padding:6px 12px;
+    font-size:10px;
+    font-weight:600;
+    color:var(--accent);
+    letter-spacing:.04em;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:9mm;
+    padding:2mm 13mm 9mm;
+    align-items:center;
+    flex:none;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:9.5px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--soft);
+    padding:5px 10px;
+    border-radius:5px;
+    margin-bottom:11px;
+  }
+  h1{
+    font-family:"Bricolage Grotesque",Georgia,serif;
+    font-size:35px;
+    line-height:1.06;
+    font-weight:800;
+    letter-spacing:-1.2px;
+    margin-bottom:12px;
+  }
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{font-size:12.5px;line-height:1.55;color:var(--muted);margin-bottom:14px;max-width:95%}
+  .checks{list-style:none;display:grid;gap:7px;margin-bottom:16px}
+  .checks li{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;font-weight:600}
+  .checks svg{flex:none;width:15px;height:15px;color:var(--accent);margin-top:1px}
+  .cta-row{display:flex;align-items:center;gap:12px}
+  .cta{
+    background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;font-size:11.5px;padding:11px 18px;border-radius:8px;
+    display:inline-block;
+  }
+  .cta-note{font-size:10px;color:var(--muted);line-height:1.35}
+
+  /* ---------- Mock dashboard ---------- */
+  .mock{
+    background:var(--dark);
+    border-radius:14px;
+    padding:13px;
+    box-shadow:0 18px 36px rgba(20,17,14,.22);
+    transform:rotate(1deg);
+  }
+  .mock-top{display:flex;align-items:center;gap:6px;margin-bottom:11px}
+  .mock-top i{width:7px;height:7px;border-radius:50%;background:#4a4137;display:block}
+  .mock-top i:first-child{background:var(--accent-2)}
+  .mock-top span{margin-left:auto;font-size:8px;color:#8d8378;letter-spacing:.08em}
+  .mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .mcard{background:var(--dark-surface);border:1px solid #332C23;border-radius:8px;padding:9px 10px}
+  .mcard .lbl{font-size:7.5px;color:#A89F92;text-transform:uppercase;letter-spacing:.07em}
+  .mcard .val{font-family:"Bricolage Grotesque",Georgia,serif;font-size:17px;font-weight:700;color:#F5EFE6;margin-top:3px}
+  .mcard .val.up{color:#7CC98A}
+  .mcard .val.orange{color:var(--accent-2)}
+  .mchart{
+    background:var(--dark-surface);border:1px solid #332C23;border-radius:8px;
+    padding:9px 10px;margin-top:7px;
+  }
+  .mchart .lbl{font-size:7.5px;color:#A89F92;text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px}
+  .bars{display:flex;align-items:flex-end;gap:5px;height:42px}
+  .bars b{flex:1;background:linear-gradient(180deg,var(--accent-2),var(--accent));border-radius:3px 3px 0 0;display:block;opacity:.9}
+  .mrow{display:flex;justify-content:space-between;font-size:8px;color:#A89F92;margin-top:5px}
+
+  /* ---------- Bande sombre ---------- */
+  .band{
+    background:var(--dark);
+    color:#F5EFE6;
+    padding:8mm 13mm;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8mm;
+    flex:none;
+  }
+  .band h2{
+    font-family:"Bricolage Grotesque",Georgia,serif;
+    font-size:17px;font-weight:700;letter-spacing:-.3px;line-height:1.2;max-width:90mm;
+  }
+  .band h2 span{color:var(--accent-2)}
+  .stats{display:flex;gap:7mm}
+  .stat{text-align:center}
+  .stat b{display:block;font-family:"Bricolage Grotesque",Georgia,serif;font-size:22px;color:var(--accent-2)}
+  .stat span{font-size:8px;color:#A89F92;text-transform:uppercase;letter-spacing:.08em}
+
+  /* ---------- Fonctionnalités ---------- */
+  .features{padding:8mm 13mm 6mm;flex:none}
+  .sec-title{
+    font-family:"Bricolage Grotesque",Georgia,serif;
+    font-size:15px;font-weight:700;letter-spacing:-.3px;margin-bottom:2px;
+  }
+  .sec-sub{font-size:10px;color:var(--muted);margin-bottom:11px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+  .feat{display:flex;gap:9px;align-items:flex-start;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+  .feat .ic{width:26px;height:26px;border-radius:7px;background:var(--soft);display:grid;place-items:center;flex:none;color:var(--accent)}
+  .feat .ic svg{width:14px;height:14px}
+  .feat h3{font-size:10.5px;font-weight:700;line-height:1.2;margin-bottom:2px}
+  .feat p{font-size:9px;color:var(--muted);line-height:1.35}
+
+  /* ---------- CTA final ---------- */
+  .bottom{
+    margin:0 13mm;
+    background:linear-gradient(135deg,#B93C0B,#8f2c07);
+    color:#fff;
+    border-radius:12px;
+    padding:7mm 8mm;
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:8mm;
+    align-items:center;
+    flex:none;
+  }
+  .bottom h2{font-family:"Bricolage Grotesque",Georgia,serif;font-size:19px;line-height:1.15;letter-spacing:-.4px;margin-bottom:5px}
+  .bottom p{font-size:10.5px;opacity:.9;line-height:1.45;max-width:105mm;margin-bottom:9px}
+  .bottom .url{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:7px 12px;font-size:11px;font-weight:700;text-decoration:none;color:#fff}
+  .qr{background:#fff;border-radius:9px;padding:7px;text-align:center;width:104px}
+  .qr .box{
+    width:88px;height:88px;border-radius:4px;
+    background:repeating-linear-gradient(45deg,#14110E 0 4px,#fff 4px 8px);
+    position:relative;overflow:hidden;
+  }
+  .qr .box::after{
+    content:"";position:absolute;inset:18px;background:#fff;border-radius:3px;
+    box-shadow:inset 0 0 0 7px #14110E;
+  }
+  .qr small{display:block;font-size:7px;color:var(--muted);margin-top:5px;font-weight:600}
+
+  /* ---------- Pied de page ---------- */
+  footer{
+    margin-top:auto;
+    padding:5mm 13mm 7mm;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-top:1px solid var(--line);
+    flex:none;
+  }
+  footer .f-brand{font-family:"Bricolage Grotesque",Georgia,serif;font-size:11px;font-weight:700}
+  footer .f-brand span{color:var(--accent)}
+  footer p{font-size:8.5px;color:var(--muted)}
+  .f-links{font-size:8.5px;color:var(--muted);text-align:right;line-height:1.5}
+
+  /* ---------- Impression ---------- */
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:none;padding:0}
+    .toolbar{display:none}
+    .page{box-shadow:none;margin:0;width:210mm;height:297mm}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>Flyer prêt à imprimer · Format A4 · Cliquez pour exporter en PDF</span>
+  <button onclick="window.print()">🖨️ Imprimer / Enregistrer en PDF</button>
+</div>
+
+<main class="page">
+  <div class="topbar"></div>
+
+  <header>
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m16 2-2.3 2.3a3 3 0 0 0 0 4.2l1.8 1.8a3 3 0 0 0 4.2 0L22 8"/>
+          <path d="M15 15 3.3 3.3a4.2 4.2 0 0 0 0 6l7.3 7.3c.7.7 2 .7 2.8 0L15 15Zm0 0 7 7"/>
+          <path d="m2.1 21.8 6.4-6.3"/>
+          <path d="m19 5-7 7"/>
+        </svg>
+      </div>
+      <div>
+        <div class="name">Restaurateur<span>.</span></div>
+        <div class="tag">SaaS de gestion pour restaurants</div>
+      </div>
+    </div>
+    <div class="badge">◆ SUITE TOUT-EN-UN</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">La solution tout-en-un</span>
+      <h1>Gérez tout votre restaurant.<br><em>Un seul outil.</em></h1>
+      <p class="lead">Caisse, commandes, tables, stock, équipe et votre propre site web : réunis dans une application moderne, rapide et pensée pour le terrain.</p>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Gagnez du temps sur chaque service</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Réduisez les erreurs et les pertes de stock</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Offrez à vos clients une expérience premium</li>
+      </ul>
+      <div class="cta-row">
+        <span class="cta">Essayer la démo →</span>
+        <span class="cta-note">Installation en<br>quelques minutes</span>
+      </div>
+    </div>
+
+    <div class="mock">
+      <div class="mock-top"><i></i><i></i><i></i><span>tableau de bord</span></div>
+      <div class="mock-grid">
+        <div class="mcard"><div class="lbl">CA du jour</div><div class="val">485 000 <small style="font-size:9px">FCFA</small></div></div>
+        <div class="mcard"><div class="lbl">Commandes</div><div class="val up">12 en cours</div></div>
+        <div class="mcard"><div class="lbl">Tables occupées</div><div class="val orange">4 / 6</div></div>
+        <div class="mcard"><div class="lbl">Alertes stock</div><div class="val">3 articles</div></div>
+      </div>
+      <div class="mchart">
+        <div class="lbl">Activité · 7 derniers jours</div>
+        <div class="bars"><b style="height:38%"></b><b style="height:55%"></b><b style="height:44%"></b><b style="height:72%"></b><b style="height:60%"></b><b style="height:88%"></b><b style="height:70%"></b></div>
+        <div class="mrow"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Tout ce qu'il vous faut, <span>dans une seule application.</span></h2>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>modules</span></div>
+      <div class="stat"><b>0</b><span>paperasse</span></div>
+      <div class="stat"><b>24/7</b><span>disponible</span></div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="sec-title">Des fonctionnalités pensées pour votre quotidien</div>
+    <div class="sec-sub">De la prise de commande à la fidélisation de vos clients.</div>
+    <div class="grid">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><div><h3>Caisse &amp; POS rapide</h3><p>Espèces, Mobile Money, remise, monnaie, ticket et rapports CSV.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2v6l-2 6v8h16v-8l-2-6V2"/><path d="M6 12h12"/></svg></div><div><h3>Commandes &amp; cuisine</h3><p>Suivi en temps réel : en attente, préparation, prête, servie, payée.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div><div><h3>Tables &amp; QR codes</h3><p>Un QR unique par table, le client commande directement depuis son téléphone.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3h16v18H4z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></div><div><h3>Carte &amp; menus</h3><p>Catégories, photos, prix, tags, mise en vedette et liaison avec le stock.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></div><div><h3>Votre site web inclus</h3><p>Éditeur avec aperçu en temps réel et publication en un clic.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><div><h3>Stock &amp; alertes</h3><p>Seuils d'alerte, valeur du stock et décrémentation automatique.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><h3>Équipe &amp; rôles</h3><p>Propriétaire, gérant, cuisinier, serviteur, caissier : chacun ses droits.</p></div></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/><path d="M2 8h6M2 16h6"/></svg></div><div><h3>Hors connexion (PWA)</h3><p>Le menu et le suivi fonctionnent même sans réseau, puis se synchronisent.</p></div></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div>
+      <h2>Prêt à moderniser<br>votre restaurant ?</h2>
+      <p>Découvrez l'application en action : créez votre espace en quelques minutes et commencez à gérer votre service dès aujourd'hui.</p>
+      <span class="url">→ Scannez ou rendez-vous sur votre-site.com</span>
+    </div>
+    <div class="qr">
+      <div class="box"></div>
+      <small>Scannez-moi</small>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="f-brand">Restaurateur<span>.</span></div>
+      <p>La gestion de restaurant, simple et premium.</p>
+    </div>
+    <div class="f-links">
+      <div>contact@restaurateur.app · +XXX XX XX XX XX</div>
+      <div>Dashboard · Menu QR · Site public · Suivi de commande</div>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>

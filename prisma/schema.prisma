@@ -1,0 +1,233 @@
+// ============================================================
+//  SCHÉMA LOCAL — SQLite (développement / démo, zéro config)
+//  Pour Supabase : voir prisma/schema.supabase.prisma
+// ============================================================
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Restaurant {
+  id           String   @id @default(cuid())
+  name         String
+  slug         String   @unique
+  email        String?
+  phone        String?
+  address      String?
+  description  String?
+  logoUrl      String?
+  siteSettings String?  // JSON sérialisé (voir lib/site-settings.ts)
+  published    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  users        User[]
+  tables       DiningTable[]
+  categories   Category[]
+  menuItems    MenuItem[]
+  stockItems   StockItem[]
+  orders       Order[]
+  cashSessions CashSession[]
+  sales        Sale[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("WAITER") // OWNER | MANAGER | CHEF | WAITER | CASHIER
+  avatarColor  String   @default("#F59E0B")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  sessions     Session[]
+  orders       Order[]
+  cashSessions CashSession[]
+  sales        Sale[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model DiningTable {
+  id           String   @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  number       String
+  seats        Int      @default(2)
+  code         String   @unique // identifiant public pour le QR code
+  status       String   @default("FREE") // FREE | OCCUPIED | RESERVED
+  location     String?  // "Salle principale", "Terrasse", "VIP"...
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orders Order[]
+}
+
+model Category {
+  id           String   @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  description  String?
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  menuItems MenuItem[]
+}
+
+model MenuItem {
+  id           String   @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  categoryId   String?
+  category     Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  name         String
+  description  String?
+  price        Float
+  imageUrl     String?
+  available    Boolean  @default(true)
+  featured     Boolean  @default(false)
+  tags         String?  // JSON array sérialisé
+  sortOrder    Int      @default(0)
+  stockItemId  String?
+  stockItem    StockItem? @relation(fields: [stockItemId], references: [id], onDelete: SetNull)
+  stockQuantity Float   @default(1) // quantité consommée par vente
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  orderItems OrderItem[]
+  saleItems  SaleItem[]
+}
+
+model StockItem {
+  id           String   @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  name         String
+  quantity     Float    @default(0)
+  unit         String   @default("pcs")
+  minQuantity  Float    @default(0)
+  cost         Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  menuItems MenuItem[]
+}
+
+model Order {
+  id           String   @id @default(cuid())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  tableId      String?
+  table        DiningTable? @relation(fields: [tableId], references: [id], onDelete: SetNull)
+  serverId     String?
+  server       User?    @relation(fields: [serverId], references: [id], onDelete: SetNull)
+  type         String   @default("DINE_IN") // DINE_IN | TAKEAWAY | DELIVERY
+  status       String   @default("PENDING") // PENDING | PREPARING | READY | SERVED | PAID | CANCELLED
+  customerName String?
+  notes        String?
+  total        Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  items OrderItem[]
+  sales Sale[]
+}
+
+model OrderItem {
+  id         String   @id @default(cuid())
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  menuItemId String?
+  menuItem   MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+  name       String   // instantané du nom au moment de la commande
+  quantity   Int
+  unitPrice  Float
+  notes      String?
+  status     String   @default("PENDING")
+  createdAt  DateTime @default(now())
+}
+
+// ============================================================
+//  CAISSE & VENTES
+// ============================================================
+
+/// Session de caisse (ouverture → clôture). Une seule session ouverte par restaurant.
+model CashSession {
+  id            String     @id @default(cuid())
+  restaurantId  String
+  restaurant    Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  cashierId     String?
+  cashier       User?      @relation(fields: [cashierId], references: [id], onDelete: SetNull)
+  cashierName   String     // instantané du nom du caissier
+  openingFloat  Float      @default(0) // fond de caisse remis à l'ouverture
+  closingAmount Float?     // montant réellement compté à la fermeture
+  notes         String?
+  openedAt      DateTime   @default(now())
+  closedAt      DateTime?
+
+  sales Sale[]
+
+  @@index([restaurantId, closedAt])
+}
+
+/// Vente enregistrée en caisse (autonome ou issue d'une commande).
+model Sale {
+  id             String       @id @default(cuid())
+  restaurantId   String
+  restaurant     Restaurant   @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  sessionId      String?
+  session        CashSession? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  orderId        String?
+  order          Order?       @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  cashierId      String?
+  cashier        User?        @relation(fields: [cashierId], references: [id], onDelete: SetNull)
+  cashierName    String
+  receiptNumber  String       // ex. V-20261121-0001
+  customerName   String?
+  type           String       @default("TAKEAWAY") // DINE_IN | TAKEAWAY | DELIVERY
+  paymentMethod  String       @default("CASH")     // CASH | MOBILE_MONEY
+  mobileProvider String?      // Orange Money | Wave | Momo | Autre
+  status         String       @default("COMPLETED") // COMPLETED | REFUNDED
+  subtotal       Float        @default(0)
+  discount       Float        @default(0)
+  total          Float        @default(0)
+  amountPaid     Float        @default(0)
+  change         Float        @default(0)
+  notes          String?
+  createdAt      DateTime     @default(now())
+
+  items SaleItem[]
+
+  @@unique([restaurantId, receiptNumber])
+  @@index([restaurantId, createdAt])
+  @@index([restaurantId, sessionId])
+}
+
+model SaleItem {
+  id         String    @id @default(cuid())
+  saleId     String
+  sale       Sale      @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  menuItemId String?
+  menuItem   MenuItem? @relation(fields: [menuItemId], references: [id], onDelete: SetNull)
+  name       String    // instantané du nom au moment de la vente
+  quantity   Int
+  unitPrice  Float
+  notes      String?
+  createdAt  DateTime  @default(now())
+}

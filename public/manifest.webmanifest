@@ -1,0 +1,19 @@
+{
+  "name": "Restaurateur — Suite complète pour restaurants",
+  "short_name": "Restaurateur",
+  "description": "Commandes, tables & QR codes, carte, caisse, stock et site web premium dans une seule application.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#14110E",
+  "theme_color": "#B93C0B",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

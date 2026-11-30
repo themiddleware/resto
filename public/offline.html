@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hors connexion — Restaurateur</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: #14110E; color: #F5EFE6;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    .card { max-width: 440px; }
+    .mark {
+      width: 76px; height: 76px; margin: 0 auto 26px; border-radius: 22px;
+      background: #F08A4B; color: #14110E; display: grid; place-items: center;
+      box-shadow: 0 24px 60px -20px rgba(240,138,75,.55);
+    }
+    h1 { font-size: 26px; letter-spacing: -.6px; margin-bottom: 12px; }
+    p { color: #A89F92; line-height: 1.6; font-size: 15px; }
+    .actions { margin-top: 28px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button {
+      border: 0; border-radius: 12px; padding: 13px 22px; font-weight: 700;
+      font-size: 14px; cursor: pointer; background: #F08A4B; color: #14110E;
+    }
+    button.ghost { background: #2B241B; color: #F5EFE6; border: 1px solid #332C23; }
+    .hint { margin-top: 20px; font-size: 12px; color: #8A8174; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 2l20 20"/><path d="M8.5 8.5a5.5 5.5 0 0 0-7 7L5 20l1.5-1.5a5.5 5.5 0 0 0 7-7"/><path d="m9 9 6 6"/><path d="M14.5 14.5a5.5 5.5 0 0 1 7-7L22 6l-1.5 1.5a5.5 5.5 0 0 1-7 7"/>
+      </svg>
+    </div>
+    <h1>Vous êtes hors connexion</h1>
+    <p>Le menu que vous avez déjà consulté reste disponible. Vos commandes sont enregistrées et partiront automatiquement dès que la connexion revient.</p>
+    <div class="actions">
+      <button onclick="location.reload()">Réessayer</button>
+      <button class="ghost" onclick="history.back()">Retour</button>
+    </div>
+    <p class="hint">Restaurateur — la gestion de restaurant, simplifiée.</p>
+  </main>
+  <script>
+    window.addEventListener("online", function () { location.reload(); });
+  </script>
+</body>
+</html>

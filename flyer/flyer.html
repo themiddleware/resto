@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<style>
+  @page { size: A4; margin: 0; }
+  @font-face { font-family: Brice; src: url('../video/fonts/BricolageGrotesque.ttf') format('truetype'); }
+  @font-face { font-family: Instr; src: url('../video/fonts/InstrumentSans.ttf') format('truetype'); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --canvas:#14110E; --surface:#1D1914; --soft:#2B241B; --ink:#F5EFE6;
+    --muted:#A89F92; --subtle:#8A8174; --line:#332C23; --accent:#F08A4B;
+    --accent-dark:#B93C0B; --green:#12A37A; --violet:#8B5CF6;
+  }
+  html, body { width:794px; height:1123px; overflow:hidden; }
+  body {
+    background:var(--canvas); color:var(--ink); font-family:Instr,sans-serif;
+    position:relative; padding:46px 48px 42px; -webkit-font-smoothing:antialiased;
+  }
+  .ico { display:block; flex-shrink:0; }
+
+  .grid {
+    position:absolute; inset:0; pointer-events:none;
+    background-image:linear-gradient(rgba(240,138,75,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(240,138,75,.045) 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:radial-gradient(ellipse at 50% 30%,#000 15%,transparent 78%);
+  }
+  .glow { position:absolute; width:520px; height:520px; border-radius:50%; right:-180px; top:-170px;
+    background:radial-gradient(circle,rgba(240,138,75,.2),transparent 66%); filter:blur(28px); pointer-events:none; }
+  .glow2 { position:absolute; width:420px; height:420px; border-radius:50%; left:-200px; bottom:-190px;
+    background:radial-gradient(circle,rgba(185,60,11,.18),transparent 66%); filter:blur(28px); pointer-events:none; }
+
+  .brand { display:flex; align-items:center; gap:10px; position:relative; z-index:2; }
+  .brand-mark { width:40px; height:40px; border-radius:12px; background:var(--accent); color:var(--canvas);
+    display:flex; align-items:center; justify-content:center; }
+  .brand-name { font:800 19px Brice; letter-spacing:-.5px; line-height:1; }
+  .brand-sub { font-size:7px; letter-spacing:2px; color:var(--accent); text-transform:uppercase; font-weight:700; margin-top:4px; }
+  .brand-url { margin-left:auto; font-size:10px; color:var(--muted); letter-spacing:.4px; }
+
+  .hero { display:flex; gap:20px; align-items:flex-start; margin-top:30px; position:relative; z-index:2; }
+  .hero-copy { flex:1; }
+  .kicker { display:inline-block; font-size:9px; font-weight:700; letter-spacing:2.4px; text-transform:uppercase;
+    color:var(--accent); border:1px solid rgba(240,138,75,.35); background:rgba(240,138,75,.09);
+    padding:6px 11px; border-radius:99px; }
+  h1 { font:800 45px/1.03 Brice; letter-spacing:-2px; margin-top:16px; }
+  h1 .accent { color:var(--accent); }
+  .lead { font-size:12.5px; line-height:1.6; color:var(--muted); margin-top:14px; max-width:470px; }
+  .qr-card { width:118px; flex-shrink:0; background:#fff; padding:10px; border-radius:14px; text-align:center;
+    box-shadow:0 20px 50px -18px #000; }
+  .qr-card img { width:98px; height:98px; display:block; }
+  .qr-card p { color:#14110E; font-size:8px; font-weight:800; margin-top:6px; letter-spacing:.2px; }
+
+  .section-label { font-size:9px; font-weight:700; letter-spacing:2.2px; text-transform:uppercase;
+    color:var(--accent); margin:26px 0 10px; position:relative; z-index:2; }
+  .modules { display:grid; grid-template-columns:1fr 1fr; gap:8px; position:relative; z-index:2; }
+  .module { display:flex; align-items:center; gap:11px; background:var(--surface); border:1px solid var(--line);
+    border-radius:12px; padding:10px 12px; }
+  .module .mi { width:34px; height:34px; border-radius:10px; background:rgba(240,138,75,.12); color:var(--accent);
+    display:flex; align-items:center; justify-content:center; }
+  .module b { display:block; font-size:12px; }
+  .module span { display:block; font-size:9px; color:var(--muted); margin-top:3px; line-height:1.25; }
+
+  .benefits { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; position:relative; z-index:2; }
+  .benefit { border:1px solid var(--line); border-radius:12px; background:var(--soft); padding:10px 11px; }
+  .benefit .row { display:flex; align-items:center; gap:7px; color:var(--accent); }
+  .benefit b { font-size:10px; }
+  .benefit p { font-size:8.5px; color:var(--muted); margin-top:5px; line-height:1.3; }
+
+  .why { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; position:relative; z-index:2; }
+  .why-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 10px; text-align:center; }
+  .why-card .wi { color:var(--accent); display:flex; justify-content:center; margin-bottom:5px; }
+  .why-card b { display:block; font:800 28px Brice; letter-spacing:-1.2px; color:var(--accent); line-height:1; }
+  .why-card span { display:block; font-size:9px; color:var(--muted); margin-top:6px; line-height:1.3; }
+
+  .cta { position:relative; z-index:2; margin-top:18px; border-radius:16px; padding:20px 24px;
+    background:linear-gradient(120deg,var(--accent-dark),var(--accent)); color:#14110E; overflow:hidden; }
+  .cta:after { content:""; position:absolute; width:170px; height:170px; border-radius:50%; right:-40px; top:-70px;
+    background:rgba(255,255,255,.12); }
+  .cta .tag { font-size:8px; font-weight:800; letter-spacing:2px; text-transform:uppercase; opacity:.75; }
+  .cta h2 { font:800 25px Brice; letter-spacing:-.8px; margin-top:7px; }
+  .cta .url { font:800 19px Brice; margin-top:7px; letter-spacing:-.3px; }
+  .cta .sub { font-size:9.5px; margin-top:5px; opacity:.82; }
+
+  .footer { position:relative; z-index:2; margin-top:18px; padding-top:11px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; gap:12px; font-size:8px; color:var(--subtle); line-height:1.5; }
+  .footer b { color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="grid"></div><div class="glow"></div><div class="glow2"></div>
+
+  <div class="brand">
+    <div class="brand-mark" id="brand-mark"></div>
+    <div><div class="brand-name">Restaurateur.</div><div class="brand-sub">Suite complète</div></div>
+    <div class="brand-url">restaurateur.app</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="kicker">Le SaaS tout-en-un</span>
+      <h1>La gestion de restaurant,<br><span class="accent">simplifiée.</span></h1>
+      <p class="lead">Commandes, tables & QR codes, carte, caisse, stock, équipe et site web premium : tout votre établissement dans une seule application.</p>
+    </div>
+    <div class="qr-card"><img id="qr" src="" alt="QR code" /><p>Scannez pour découvrir</p></div>
+  </div>
+
+  <div class="section-label">Huit modules, une seule application</div>
+  <div class="modules" id="modules"></div>
+
+  <div class="benefits" id="benefits"></div>
+
+  <div class="section-label">Pourquoi Restaurateur ?</div>
+  <div class="why" id="why"></div>
+
+  <div class="cta">
+    <div class="tag">Prêt à démarrer ?</div>
+    <h2>Créez votre espace dès aujourd'hui.</h2>
+    <div class="url">restaurateur.app</div>
+    <div class="sub">Découvrez l'application et le site de démonstration : /m/le-cedre</div>
+  </div>
+
+  <div class="footer">
+    <span><b>Restaurateur</b> — la gestion de restaurant, simplifiée.</span>
+    <span>Démo : owner@cedre.rest · mot de passe : password123<br />Menu QR : /menu/CEDRE01</span>
+  </div>
+
+<script>
+  const ICONS = {};
+  function ico(name, size) {
+    return '<svg class="ico" width="' + size + '" height="' + size +
+      '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || '') + '</svg>';
+  }
+  const MODULES = [
+    ['LayoutDashboard', 'Vue d’ensemble', 'CA, commandes, tables et alertes en direct'],
+    ['ReceiptText', 'Commandes', 'Création rapide et suivi jusqu’à l’encaissement'],
+    ['QrCode', 'Tables & QR', 'Un QR unique par table, commande côté client'],
+    ['BookOpen', 'Carte & menus', 'Plats, photos, prix, tags et mise en vedette'],
+    ['Banknote', 'Caisse & ventes', 'Espèces, Mobile Money, tickets et clôture'],
+    ['Boxes', 'Stock', 'Suivi des références et décrémentation auto'],
+    ['UsersRound', 'Personnel', 'Rôles et accès pour toute l’équipe'],
+    ['Globe2', 'Site web premium', 'Éditeur visuel, aperçu temps réel, publication'],
+  ];
+  const BENEFITS = [
+    ['WifiOff', 'Hors connexion', 'Menu et commandes disponibles même sans réseau'],
+    ['ShieldCheck', 'Multi-tenant', 'Données de chaque restaurant strictement isolées'],
+    ['Smartphone', 'Mobile first', 'Carte QR et suivi de commande sur téléphone'],
+  ];
+  const WHY = [
+    ['Boxes', '8', 'modules intégrés'],
+    ['Sparkles', '1', 'seule application'],
+    ['Clock3', '24/7', 'accessible partout'],
+  ];
+
+  window.setFlyer = function (data) {
+    Object.keys(data.icons).forEach(function (k) { ICONS[k] = data.icons[k]; });
+    document.getElementById('brand-mark').innerHTML = ico('UtensilsCrossed', 22);
+    document.getElementById('qr').src = data.qr;
+    document.getElementById('modules').innerHTML = MODULES.map(function (m) {
+      return '<div class="module"><div class="mi">' + ico(m[0], 18) + '</div><div><b>' +
+        m[1] + '</b><span>' + m[2] + '</span></div></div>';
+    }).join('');
+    document.getElementById('benefits').innerHTML = BENEFITS.map(function (b) {
+      return '<div class="benefit"><div class="row">' + ico(b[0], 15) + '<b>' + b[1] +
+        '</b></div><p>' + b[2] + '</p></div>';
+    }).join('');
+    document.getElementById('why').innerHTML = WHY.map(function (w) {
+      return '<div class="why-card"><div class="wi">' + ico(w[0], 18) + '</div><b>' +
+        w[1] + '</b><span>' + w[2] + '</span></div>';
+    }).join('');
+  };
+  window.READY = true;
+</script>
+</body>
+</html>

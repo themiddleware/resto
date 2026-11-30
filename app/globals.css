@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   PALETTE — clair / sombre (valeurs RGB pour opacités Tailwind)
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  --canvas: 250 247 242;        /* #FAF7F2 — Fond */
+  --surface: 255 255 255;       /* #FFFFFF — Surface (cartes) */
+  --surface-raised: 243 232 220;/* #F3E8DC — Fond doux */
+  --text: 31 27 22;             /* #1F1B16 — Texte */
+  --text-secondary: 107 99 88;  /* #6B6358 — Texte secondaire */
+  --text-tertiary: 141 131 117;
+  --border: 231 224 213;        /* #E7E0D5 — Bordures */
+  --border-strong: 213 202 186;
+  --accent: 185 60 11;          /* #B93C0B — Accent (boutons) */
+  --accent-hover: 152 46 6;
+  --accent-soft: 243 232 220;   /* #F3E8DC */
+  --on-accent: 255 255 255;     /* #FFFFFF — Texte sur accent */
+  --soft: 243 232 220;          /* #F3E8DC — Fond doux */
+  --soft-strong: 235 219 201;
+  --overlay: 31 27 22;
+  --shadow: 80 55 30;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --canvas: 20 17 14;           /* #14110E — Fond */
+  --surface: 29 25 20;          /* #1D1914 — Surface (cartes) */
+  --surface-raised: 43 36 27;   /* #2B241B — Fond doux */
+  --text: 245 239 230;          /* #F5EFE6 — Texte */
+  --text-secondary: 168 159 146;/* #A89F92 — Texte secondaire */
+  --text-tertiary: 138 129 116;
+  --border: 51 44 35;           /* #332C23 — Bordures */
+  --border-strong: 78 67 53;
+  --accent: 240 138 75;         /* #F08A4B — Accent (boutons) */
+  --accent-hover: 248 161 102;
+  --accent-soft: 43 36 27;      /* #2B241B */
+  --on-accent: 20 17 14;        /* #14110E — Texte sur accent */
+  --soft: 43 36 27;             /* #2B241B — Fond doux */
+  --soft-strong: 58 48 37;
+  --overlay: 0 0 0;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--canvas));
+  color: rgb(var(--text));
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.28);
+  color: rgb(var(--text));
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--canvas));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border-strong));
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--text-tertiary));
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-surface shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:border-line-strong hover:shadow-lg;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-canvas/60 px-4 py-2.5 text-sm text-ink placeholder:text-ink-subtle outline-none transition focus:border-accent/60 focus:ring-2 focus:ring-accent/15;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-ink-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-onaccent shadow-sm hover:bg-accent-light active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-soft/60 text-ink hover:border-line-strong hover:bg-soft;
+  }
+  .btn-danger {
+    @apply btn border border-danger/30 bg-danger/10 text-danger hover:bg-danger/20;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+  .section-title {
+    @apply text-lg font-semibold tracking-tight text-ink;
+  }
+  .muted {
+    @apply text-sm text-ink-muted;
+  }
+  .divider {
+    @apply h-px w-full bg-line;
+  }
+}
+
+.pattern-grid {
+  background-image:
+    linear-gradient(rgb(var(--border) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--border) / 0.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.glow-orb {
+  background: radial-gradient(circle, rgb(var(--accent) / 0.14) 0%, transparent 70%);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
